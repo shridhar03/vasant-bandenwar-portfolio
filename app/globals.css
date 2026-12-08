@@ -1,0 +1,184 @@
+@import "tailwindcss";
+@import "lenis/dist/lenis.css";
+@import "@fontsource/instrument-serif/400.css";
+@import "@fontsource/instrument-serif/400-italic.css";
+@import "@fontsource/oswald/600.css";
+
+/* ---------------------------------------------------------------- */
+/* Theme tokens: light = the original portfolio, dark = hero video    */
+/* ---------------------------------------------------------------- */
+:root,
+:root[data-theme="light"] {
+  --bg: #f1efea;
+  --fg: #111111;
+  --sub: #8a8680;
+  --inactive: #b9b6b0;
+  --surface: #1e1e22;
+  --surface-border: transparent;
+  --marquee: #8f8b84;
+  --ruler: rgba(17, 17, 17, 0.28);
+  --font-display: var(--font-geist-sans), "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --display-weight: 500;
+  --display-tracking: -0.035em;
+  --vignette: none;
+  color-scheme: light;
+}
+:root[data-theme="dark"] {
+  --bg: #0d0b0c;
+  --fg: #f2efea;
+  --sub: #7a7571;
+  --inactive: #3a3634;
+  --surface: #17151a;
+  --surface-border: rgba(255, 255, 255, 0.08);
+  --marquee: rgba(242, 239, 234, 0.9);
+  --ruler: rgba(255, 255, 255, 0.15);
+  --font-display: "Instrument Serif", "Cormorant Garamond", Georgia, serif;
+  --display-weight: 400;
+  --display-tracking: -0.012em;
+  --vignette: radial-gradient(ellipse at 50% 45%, #141113 0%, #0d0b0c 55%, #080707 100%);
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-paper: var(--bg);
+  --color-ink: var(--fg);
+  --color-sub: var(--sub);
+  --color-mute: var(--inactive);
+  --color-panel: var(--surface);
+  --font-sans: var(--font-geist-sans), "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  --font-serif: "Instrument Serif", "Cormorant Garamond", Georgia, serif;
+  --font-condensed: "Oswald", "Arial Narrow", sans-serif;
+}
+
+html,
+body {
+  background-color: var(--bg);
+  color: var(--fg);
+}
+body {
+  background-image: var(--vignette);
+  background-attachment: fixed;
+}
+
+/* theme switch: iris reveal (View Transitions) or a 500ms crossfade fallback */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+html.theme-fade,
+html.theme-fade body,
+html.theme-fade * {
+  transition: background-color 0.5s ease, color 0.5s ease, border-color 0.5s ease, fill 0.5s ease !important;
+}
+
+body {
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: var(--fg);
+  color: var(--bg);
+}
+
+.display {
+  font-family: var(--font-display);
+  font-weight: var(--display-weight);
+  letter-spacing: var(--display-tracking);
+  line-height: 0.95;
+}
+
+/* hero serif headline keeps the editorial serif in both themes */
+.serif-display {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  line-height: 1;
+}
+
+.word {
+  display: inline-block;
+  will-change: transform, opacity, filter;
+}
+
+/* Scene 6 list arrow */
+.list-item .arrow {
+  display: inline-block;
+  width: 0;
+  opacity: 0;
+  transform: translateX(-0.6em);
+  filter: blur(6px);
+  transition: width 0.4s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.4s ease, transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), filter 0.4s ease;
+  overflow: hidden;
+  white-space: nowrap;
+}
+.list-item .label {
+  display: inline-block;
+  color: var(--color-mute);
+  transition: color 0.4s ease, transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.list-item.is-active .arrow {
+  width: 0.95em;
+  opacity: 1;
+  transform: none;
+  filter: blur(0);
+}
+.list-item.is-active .label {
+  color: var(--color-ink);
+  transform: translateX(0.12em);
+}
+
+.ruler {
+  background-image: linear-gradient(to bottom, var(--ruler) 1px, transparent 1px);
+  background-size: 100% 9px;
+}
+
+.dotted-v {
+  background-image: linear-gradient(to bottom, var(--ruler) 40%, transparent 0);
+  background-size: 1px 6px;
+  background-repeat: repeat-y;
+}
+
+.marquee-mask {
+  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 14%, #000 86%, transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0, #000 14%, #000 86%, transparent 100%);
+}
+
+@keyframes fade-up {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.fade-in {
+  animation: fade-up 0.8s ease both;
+}
+
+/* pre-JS states for elements the scroll timeline reveals (avoids a flash before hydration) */
+.js-list,
+.js-marquee,
+.js-steps {
+  visibility: hidden;
+}
+.js-panel {
+  visibility: hidden;
+}
+.js-start-word,
+.js-start-fade,
+.js-step,
+.js-step-kicker,
+.js-hero-word,
+.js-intro-hide {
+  opacity: 0;
+}
+
+/* signature drawing */
+.signature path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
