@@ -15,7 +15,7 @@ const smooth = (a: number, b: number, x: number) => {
 };
 
 /**
- * Vasant (walk-in video with alpha, or the still cutout) drawn as a plane inside the
+ * Shridhar (walk-in video with a packed alpha matte, or the still cutout) drawn as a plane inside the
  * 3D scene, so cards flying out of the carousel pass in front of him with natural depth.
  */
 export default function VasantPlane({ mobile }: { mobile: boolean }) {
@@ -29,6 +29,7 @@ export default function VasantPlane({ mobile }: { mobile: boolean }) {
         depthWrite: false,
         uniforms: {
           uMap: { value: null as THREE.Texture | null },
+          uPacked: { value: 0 },
           uOpacity: { value: 0 },
           uBlur: { value: 0 },
           uShadow: { value: 0 },
@@ -43,10 +44,17 @@ export default function VasantPlane({ mobile }: { mobile: boolean }) {
         `,
         fragmentShader: /* glsl */ `
           uniform sampler2D uMap;
-          uniform float uOpacity, uBlur, uShadow, uShadowX;
+          uniform float uOpacity, uBlur, uShadow, uShadowX, uPacked;
           varying vec2 vUv;
           void main() {
-            vec4 c = texture2D(uMap, vUv, uBlur);
+            vec4 c;
+            if (uPacked > 0.5) {
+              // packed-alpha video: colour in the top half, matte in the bottom half
+              c.rgb = texture2D(uMap, vec2(vUv.x, 0.5 + vUv.y * 0.5), uBlur).rgb;
+              c.a = texture2D(uMap, vec2(vUv.x, vUv.y * 0.5), uBlur).r;
+            } else {
+              c = texture2D(uMap, vUv, uBlur);
+            }
             // light mode: very soft, wide contact shadow under him so he doesn't float
             vec2 d = vec2((vUv.x - uShadowX) / 0.32, vUv.y / 0.09);
             float sh = uShadow * exp(-dot(d, d));
@@ -100,9 +108,10 @@ export default function VasantPlane({ mobile }: { mobile: boolean }) {
     const u = material.uniforms;
     const useVideo = hero.media === "video" && video;
     u.uMap.value = useVideo ? video : still;
+    u.uPacked.value = useVideo ? 1 : 0;
     const img = (useVideo ? video!.image : still.image) as { videoWidth?: number; width?: number; videoHeight?: number; height?: number } | undefined;
     const mw = img?.videoWidth || img?.width || (mobile ? 1080 : 1920);
-    const mh = img?.videoHeight || img?.height || (mobile ? 1920 : 1080);
+    const mh = (useVideo ? 0.5 : 1) * (img?.videoHeight || img?.height || (mobile ? 1920 : 1080));
     const aspect = mw / mh;
 
     // cover the viewport at this depth

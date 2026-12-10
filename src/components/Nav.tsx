@@ -46,7 +46,7 @@ export default function Nav({ intro = false }: { intro?: boolean }) {
       >
         <div className={col}>
           <a href="#top" className={`font-serif leading-none tracking-tight transition-[font-size] duration-500 ${compact ? "text-[18px]" : "text-[21px]"}`}>
-            Vasant B.
+            Shridhar C.
           </a>
         </div>
         <div className={`hidden text-[11.5px] leading-[1.35] md:block ${col}`}>

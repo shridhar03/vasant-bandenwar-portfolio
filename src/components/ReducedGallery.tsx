@@ -12,7 +12,7 @@ export default function ReducedGallery() {
       {/* static hero: cutout, a still row of photos, and the hero text */}
       <section className="fade-in relative grid items-end gap-8 md:grid-cols-[1fr_1.1fr]">
         <div className="order-2 md:order-1">
-          <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-sub">Hi, I&apos;m Vasant</p>
+          <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-sub">Hi, I&apos;m Shridhar</p>
           <h1 className="serif-display mt-3 text-[clamp(48px,5.3vw,82px)]">
             Portrait &amp;
             <br />
@@ -35,7 +35,7 @@ export default function ReducedGallery() {
             ))}
           </div>
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={asset("/media/vasant-cutout.png")} alt="Vasant Bandenwar, photographer" className="relative w-full" />
+          <img src={asset("/media/vasant-cutout.png")} alt="Shridhar Chavan, photographer" className="relative w-full" />
         </div>
       </section>
       <h2 className="display fade-in mt-24 text-[clamp(44px,7.6vw,132px)]">

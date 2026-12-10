@@ -21,7 +21,7 @@ export default function Hero() {
         </span>
       </h2>
       <p className="js-hero-word absolute bottom-8 left-5 max-w-[240px] text-[12px] leading-snug text-sub md:left-8">
-        Vasant Bandenwar — portraits, weddings, fashion & travel photography. Scroll to explore.
+        Shridhar Chavan — portraits, weddings, fashion & travel photography. Scroll to explore.
       </p>
     </div>
   );

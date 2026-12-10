@@ -2,7 +2,7 @@
  * All photographs used on the site live here.
  *
  * These are placeholder images from Unsplash (free licence), chosen for a punchy
- * red / deep black / sky blue / cream palette. To use Vasant B's own work, replace
+ * red / deep black / sky blue / cream palette. To use Shridhar C's own work, replace
  * `src` with a path such as "/photos/portrait-01.webp" (put files in /public/photos)
  * and update `alt`. Keep images portrait (3:4) and around 720–1024px on the long side.
  *

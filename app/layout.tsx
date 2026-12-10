@@ -4,12 +4,12 @@ import { GeistMono } from "geist/font/mono";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Vasant Bandenwar — Photographer",
+  title: "Shridhar Chavan — Photographer",
   description:
-    "Vasant Bandenwar is a portrait and wedding photographer working across portraits, weddings, fashion, editorial, street, travel and landscapes. Book a shoot.",
+    "Shridhar Chavan is a portrait and wedding photographer working across portraits, weddings, fashion, editorial, street, travel and landscapes. Book a shoot.",
   openGraph: {
-    title: "Vasant Bandenwar — Photographer",
-    description: "Portrait & wedding photography by Vasant Bandenwar.",
+    title: "Shridhar Chavan — Photographer",
+    description: "Portrait & wedding photography by Shridhar Chavan.",
     type: "website",
   },
 };

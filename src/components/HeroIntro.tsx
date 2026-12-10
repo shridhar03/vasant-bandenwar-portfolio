@@ -5,21 +5,21 @@ import BookPill from "./BookPill";
 import { asset } from "@/lib/asset";
 
 /* ------------------------------------------------------------------ */
-/* Preloader: "VASANT ⟋ BANDENWAR". Sits under the canvas so Vasant      */
+/* Preloader: "SHRIDHAR ⟋ CHAVAN". Sits under the canvas so Shridhar      */
 /* walks in front of it.                                                 */
 /* ------------------------------------------------------------------ */
 export function Preloader() {
   return (
     <div className="js-preloader pointer-events-none absolute inset-0 flex items-center justify-center" aria-hidden="true">
       <div className="flex items-center font-condensed text-[13px] font-semibold uppercase tracking-[0.32em] text-sub md:text-[15px]">
-        <span className="js-pre-word js-intro-hide">Vasant</span>
+        <span className="js-pre-word js-intro-hide">Shridhar</span>
         <span className="js-pre-slot relative mx-1 inline-block h-[22px] w-0">
           <svg viewBox="0 0 38 22" className="js-pre-slash absolute left-1/2 top-1/2 h-[22px] w-[38px] -translate-x-1/2 -translate-y-1/2 opacity-0">
             {/* VB monogram: a grey parallelogram slash */}
             <polygon points="14,22 38,0 24,0 0,22" className="fill-[color:var(--sub)]" />
           </svg>
         </span>
-        <span className="js-pre-word js-intro-hide">Bandenwar</span>
+        <span className="js-pre-word js-intro-hide">Chavan</span>
       </div>
     </div>
   );
@@ -61,14 +61,14 @@ export function Signature({ className = "" }: { className?: string }) {
     };
   }, []);
   return (
-    <svg ref={ref} viewBox="0 0 156 40" className={`js-sig signature ${className}`} role="img" aria-label="Vasant Bandenwar's signature">
+    <svg ref={ref} viewBox="0 0 156 40" className={`js-sig signature ${className}`} role="img" aria-label="Shridhar Chavan's signature">
       <path d={PLACEHOLDER_SIGNATURE} />
     </svg>
   );
 }
 
 /* ------------------------------------------------------------------ */
-/* Hero text: over the canvas, overlapping Vasant's torso slightly.      */
+/* Hero text: over the canvas, overlapping Shridhar's torso slightly.      */
 /* `.js-hx` wrappers exit on scroll; `.js-hi` inner parts reveal on load */
 /* ------------------------------------------------------------------ */
 const PARAGRAPH = (
@@ -81,13 +81,13 @@ const PARAGRAPH = (
 export function HeroText() {
   return (
     <div className="pointer-events-none absolute inset-0">
-      {/* mobile: soft scrim so the text reads over Vasant */}
+      {/* mobile: soft scrim so the text reads over Shridhar */}
       <div className="js-hero-scrim absolute inset-x-0 bottom-0 h-[52vh] bg-gradient-to-t from-paper via-paper/80 to-transparent md:hidden" />
 
       {/* desktop */}
       <div className="absolute left-[28vw] top-[57vh] hidden md:block">
         <div className="js-hx">
-          <p className="js-hi font-mono text-[11px] uppercase tracking-[0.22em] text-sub">Hi, I&apos;m Vasant</p>
+          <p className="js-hi font-mono text-[11px] uppercase tracking-[0.22em] text-sub">Hi, I&apos;m Shridhar</p>
         </div>
         <h1 className="serif-display mt-3 text-[clamp(52px,5.3vw,82px)]">
           <span className="js-hx block">
@@ -115,7 +115,7 @@ export function HeroText() {
       {/* mobile */}
       <div className="absolute inset-x-6 bottom-[6vh] flex flex-col items-center text-center md:hidden">
         <div className="js-hx">
-          <p className="js-hi font-mono text-[10px] uppercase tracking-[0.22em] text-sub">Hi, I&apos;m Vasant</p>
+          <p className="js-hi font-mono text-[10px] uppercase tracking-[0.22em] text-sub">Hi, I&apos;m Shridhar</p>
         </div>
         <p className="serif-display mt-2 text-[40px]" aria-hidden="true">
           <span className="js-hx block">

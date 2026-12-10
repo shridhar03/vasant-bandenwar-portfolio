@@ -1,6 +1,6 @@
-# Vasant Bandenwar — Photographer (portfolio)
+# Shridhar Chavan — Photographer (portfolio)
 
-A single, scroll-driven WebGL experience. It opens with a cinematic intro (Vasant walks in, a
+A single, scroll-driven WebGL experience. It opens with a cinematic intro (Shridhar walks in, a
 curved photo carousel builds behind him), then the carousel breaks apart into the floating cards of
 the portfolio with no cut, and the cards morph through floating cards → drum → tilted grid → "Start with the best frames" → ribbon → 7 gallery layouts
 (Carousel, Ring, Grid, Roll, Field, Reveal, Trail) → fanned deck + marquee → dark client-gallery
@@ -32,7 +32,7 @@ Every push to `main` runs `.github/workflows/deploy.yml`, which builds the stati
 repo's base path and publishes it to GitHub Pages. Files in `public/` must be referenced through
 `asset()` from `src/lib/asset.ts` so they resolve under the `/<repo>/` sub-path.
 
-## Add Vasant's media (placeholders are in place)
+## Add Shridhar's media (placeholders are in place)
 
 Put these files in **`public/media/`** (same names):
 
@@ -52,7 +52,7 @@ Until the videos exist, the cutout drifts in from the left instead. If a video c
 The toggle (aperture icon) sits next to "Book a shoot". The default follows the system setting; the
 choice is saved in the browser. Colours live as CSS variables at the top of `app/globals.css`.
 
-## Swap in Vasant's real photos
+## Swap in Shridhar's real photos
 
 All images are listed in **`src/lib/photos.ts`**. They are free Unsplash placeholders.
 Put your own files in `public/photos/` (portrait 3:4, WebP, ~720–1024px on the long side)
@@ -64,7 +64,7 @@ strongest portrait first.
 
 ## Placeholder details to replace
 
-- Email `hello@vasantb.com`, phone `+91 98765 43210`, Instagram `@vasantb.photo`,
+- Email `hello@shridharchavan.com`, phone `+91 98765 43210`, Instagram `@shridharchavan.photo`,
   studio `Mumbai, India`: `src/components/Footer.tsx`; "Based in Mumbai, India" and
   "2026 dates open" in the nav: `src/components/Nav.tsx`
 - Client-gallery mock-up copy ("Mehta wedding — 248 photos"): `src/components/HowItWorks.tsx`
@@ -76,7 +76,7 @@ strongest portrait first.
 | --- | --- |
 | Intro hero timeline, hero → Scene 1 scroll, portfolio timeline | `src/components/Experience.tsx` |
 | Preloader, hero text, signature, flash | `src/components/HeroIntro.tsx` |
-| Vasant inside the 3D scene (video/cutout plane) | `src/three/VasantPlane.tsx` |
+| Shridhar inside the 3D scene (video/cutout plane) | `src/three/VasantPlane.tsx` |
 | Nav, theme toggle | `src/components/Nav.tsx`, `src/components/ThemeToggle.tsx`, `src/components/theme.ts` |
 | Scroll timing for every scene (fractions of the pinned scroll) | `src/lib/sequence.ts` |
 | Lenis + GSAP master timeline, HTML reveals, page structure | `src/components/Experience.tsx` |

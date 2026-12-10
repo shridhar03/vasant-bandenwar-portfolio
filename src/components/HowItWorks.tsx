@@ -27,7 +27,7 @@ function Slider({ label, value }: { label: string; value: number }) {
   );
 }
 
-/** Scene 8 dark panel: Vasant B's client gallery / proofing app. Lives under the canvas. */
+/** Scene 8 dark panel: Shridhar C's client gallery / proofing app. Lives under the canvas. */
 export function Panel() {
   const step = useProgressValue(activeStep);
   const s = Math.max(0, step);
@@ -43,7 +43,7 @@ export function Panel() {
               <i className="h-2 w-2 rounded-full bg-white/20" />
               <i className="h-2 w-2 rounded-full bg-white/20" />
             </span>
-            <span className="font-medium">Vasant B · Client gallery</span>
+            <span className="font-medium">Shridhar C · Client gallery</span>
             <span className="hidden text-white/40 md:inline">Mehta wedding — 248 photos</span>
           </div>
           <div className="flex items-center gap-2">

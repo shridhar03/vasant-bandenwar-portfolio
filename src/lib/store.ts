@@ -22,13 +22,13 @@ export const hero = {
   scroll: 0,
   /** 0..1 carousel build-in during the intro. */
   carouselIn: 0,
-  /** 0..1 how far Vasant has walked in (only used when no video is available). */
+  /** 0..1 how far Shridhar has walked in (only used when no video is available). */
   walk: 0,
-  /** Opacity of Vasant during the intro. */
+  /** Opacity of Shridhar during the intro. */
   appear: 0,
   /** Accumulated carousel rotation (radians). */
   rot: 0,
-  /** What is drawn for Vasant: the alpha video or the still cutout. */
+  /** What is drawn for Shridhar: the alpha video or the still cutout. */
   media: "pending" as HeroMedia,
   /** Set when the visitor skips or the intro finishes. */
   introDone: false,

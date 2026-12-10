@@ -38,7 +38,6 @@ const ANCHORS = [
 
 type Mode = { reduced: boolean; mobile: boolean };
 
-const isSafari = () => /^((?!chrome|android|crios|fxios|edg).)*safari/i.test(navigator.userAgent);
 
 function loadImage(src: string) {
   return new Promise<boolean>((res) => {
@@ -95,15 +94,15 @@ export default function Experience() {
       } catch {}
       const startedScrolled = window.scrollY > 10;
 
-      // media: alpha video (VP9 for Chrome/Firefox, HEVC for Safari) + still cutout
-      const suffix = mode.mobile ? "-mobile" : "";
+      // media: walk-in video with a packed alpha matte (colour on top, matte below; plain
+      // H.264 so it plays everywhere, Safari included) + a still cutout of the final frame
       const cutoutOk = loadImage(asset(mode.mobile ? "/media/vasant-cutout-mobile.png" : "/media/vasant-cutout.png"));
       const videoOk = new Promise<boolean>((res) => {
         if (!video || seen || startedScrolled) return res(false);
         const done = (ok: boolean) => res(ok);
         video.addEventListener("loadeddata", () => done(true), { once: true });
         video.addEventListener("error", () => done(false), { once: true });
-        video.src = asset(isSafari() ? `/media/vasant-walk${suffix}.mov` : `/media/vasant-walk${suffix}.webm`);
+        video.src = asset("/media/vasant-walk.mp4");
         video.load();
         window.setTimeout(() => done(false), 2500);
       });
@@ -150,7 +149,7 @@ export default function Experience() {
         )
         .fromTo(".js-pre-slot", { width: 0 }, { width: 38, duration: 0.5, ease: "power3.out" }, 0)
         .call(startMedia, [], 0)
-        // Vasant enters: the alpha video carries the walk; without it the still drifts in
+        // Shridhar enters: the alpha video carries the walk; without it the still drifts in
         .to(hero, { appear: 1, duration: 0.5, ease: "power1.out" }, 0)
         .to(hero, { walk: 1, duration: 3.4, ease: "power2.out" }, 0)
         // 1.0–2.2s: the logo fades as his body covers it
@@ -161,7 +160,7 @@ export default function Experience() {
         .to(".js-flash", { opacity: 0, duration: 0.12, ease: "power1.out" }, 4.06)
         // 4.9–5.4s: nav fades down column by column
         .fromTo(".js-nav-col", { opacity: 0, y: -14 }, { opacity: 1, y: 0, duration: 0.5, stagger: 0.06 }, 4.4)
-        // 5.2–6.2s: the carousel builds behind Vasant
+        // 5.2–6.2s: the carousel builds behind Shridhar
         .to(hero, { carouselIn: 1, duration: 1.0, ease: "power2.out" }, 4.7)
         // 5.7–6.8s: hero text and signature
         .fromTo(
@@ -350,7 +349,7 @@ export default function Experience() {
     <div ref={root} id="top">
       <Nav intro />
       <Flash />
-      {/* walk-in video with alpha; drawn inside the 3D scene as a texture */}
+      {/* walk-in video (packed alpha); drawn inside the 3D scene as a texture */}
       <video
         id="vasant-video"
         muted
@@ -360,7 +359,7 @@ export default function Experience() {
         className="pointer-events-none fixed left-0 top-0 h-px w-px opacity-0"
       />
       <main>
-        <section id="experience" aria-label="Vasant Bandenwar portfolio" className="relative" style={{ height: `${HEIGHT_VH}vh` }}>
+        <section id="experience" aria-label="Shridhar Chavan portfolio" className="relative" style={{ height: `${HEIGHT_VH}vh` }}>
           {ANCHORS.map((a) => (
             <span key={a.id} id={a.id} className="absolute left-0 h-px w-px" style={{ top: `${HERO_VH + a.p * SCROLL_VH}vh` }} />
           ))}
@@ -372,7 +371,7 @@ export default function Experience() {
               <Marquee />
               <Panel />
             </div>
-            {/* the single WebGL canvas: hero carousel, Vasant, and every portfolio card */}
+            {/* the single WebGL canvas: hero carousel, Shridhar, and every portfolio card */}
             <div className="absolute inset-0 z-10">{mode && <Scene key={mode.mobile ? "m" : "d"} mobile={mode.mobile} />}</div>
             {/* over the canvas */}
             <div className="pointer-events-none absolute inset-0 z-20">
@@ -385,7 +384,7 @@ export default function Experience() {
           </div>
           {/* accessible description of the imagery shown in WebGL */}
           <div className="sr-only">
-            <p>Vasant Bandenwar, photographer</p>
+            <p>Shridhar Chavan, photographer</p>
             <ul>
               {photos.map((p) => (
                 <li key={p.src}>

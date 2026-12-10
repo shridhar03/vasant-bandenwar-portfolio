@@ -137,7 +137,7 @@ export function makeTitleTexture() {
     g.font = `500 92px ${family}`;
     ["Modern", "Portraits", "for Today"].forEach((l, k) => g.fillText(l, 84, 92 + k * 88));
     g.font = `500 22px ${family}`;
-    g.fillText("VASANT B — ISSUE 07", 84, 940);
+    g.fillText("SHRIDHAR C — ISSUE 07", 84, 940);
     g.textAlign = "right";
     g.fillText("PORTRAITS", 684, 940);
     t.needsUpdate = true;
