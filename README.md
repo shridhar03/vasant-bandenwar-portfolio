@@ -32,7 +32,7 @@ Every push to `main` runs `.github/workflows/deploy.yml`, which builds the stati
 repo's base path and publishes it to GitHub Pages. Files in `public/` must be referenced through
 `asset()` from `src/lib/asset.ts` so they resolve under the `/<repo>/` sub-path.
 
-## Add Shridhar's media (placeholders are in place)
+## Shridhar's media
 
 Put these files in **`public/media/`** (same names):
 

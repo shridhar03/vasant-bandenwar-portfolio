@@ -94,8 +94,7 @@ export default function Experience() {
       } catch {}
       const startedScrolled = window.scrollY > 10;
 
-      // media: walk-in video with a packed alpha matte (colour on top, matte below; plain
-      // H.264 so it plays everywhere, Safari included) + a still cutout of the final frame
+      // media: walk-in video (H.264, plays everywhere) + a still of its final frame
       const cutoutOk = loadImage(asset(mode.mobile ? "/media/vasant-cutout-mobile.png" : "/media/vasant-cutout.png"));
       const videoOk = new Promise<boolean>((res) => {
         if (!video || seen || startedScrolled) return res(false);

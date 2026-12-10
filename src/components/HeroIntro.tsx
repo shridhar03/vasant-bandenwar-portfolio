@@ -86,14 +86,14 @@ export function HeroText() {
 
       {/* desktop */}
       <div className="absolute left-[28vw] top-[57vh] hidden md:block">
-        <div className="js-hx">
+        <div className="js-hx hero-blend">
           <p className="js-hi font-mono text-[11px] uppercase tracking-[0.22em] text-sub">Hi, I&apos;m Shridhar</p>
         </div>
         <h1 className="serif-display mt-3 text-[clamp(52px,5.3vw,82px)]">
-          <span className="js-hx block">
+          <span className="js-hx hero-blend block">
             <span className="js-hi block">Portrait &amp;</span>
           </span>
-          <span className="js-hx block">
+          <span className="js-hx hero-blend block">
             <span className="js-hi block">Wedding Photographer</span>
           </span>
         </h1>
@@ -104,7 +104,7 @@ export function HeroText() {
         </div>
       </div>
       <div className="absolute left-[50vw] top-[calc(57vh+clamp(52px,5.3vw,82px)*2+48px)] hidden w-[280px] md:block">
-        <div className="js-hx">
+        <div className="js-hx hero-blend">
           <p className="js-hi font-serif text-[14px] leading-[1.35] text-sub">{PARAGRAPH}</p>
         </div>
         <div className="js-hx mt-3 text-ink">

@@ -3,7 +3,7 @@
 import { useEffect, useMemo } from "react";
 import { useFrame, useThree } from "@react-three/fiber";
 import * as THREE from "three";
-import { hero, theme } from "@/lib/store";
+import { hero } from "@/lib/store";
 import { asset } from "@/lib/asset";
 
 const Z = 1; // sits in front of the hero band, behind Scene 1's nearest cards
@@ -29,7 +29,6 @@ export default function VasantPlane({ mobile }: { mobile: boolean }) {
         depthWrite: false,
         uniforms: {
           uMap: { value: null as THREE.Texture | null },
-          uPacked: { value: 0 },
           uOpacity: { value: 0 },
           uBlur: { value: 0 },
           uShadow: { value: 0 },
@@ -44,17 +43,15 @@ export default function VasantPlane({ mobile }: { mobile: boolean }) {
         `,
         fragmentShader: /* glsl */ `
           uniform sampler2D uMap;
-          uniform float uOpacity, uBlur, uShadow, uShadowX, uPacked;
+          uniform float uOpacity, uBlur, uShadow, uShadowX;
           varying vec2 vUv;
           void main() {
-            vec4 c;
-            if (uPacked > 0.5) {
-              // packed-alpha video: colour in the top half, matte in the bottom half
-              c.rgb = texture2D(uMap, vec2(vUv.x, 0.5 + vUv.y * 0.5), uBlur).rgb;
-              c.a = texture2D(uMap, vec2(vUv.x, vUv.y * 0.5), uBlur).r;
-            } else {
-              c = texture2D(uMap, vUv, uBlur);
-            }
+            // the walk-in footage is opaque (dark backdrop): keep a soft oval around him and
+            // let the rest dissolve so the carousel stays visible on either side
+            vec4 c = texture2D(uMap, vUv, uBlur);
+            vec2 q = vec2((vUv.x - 0.5) / 0.36, max(0.0, vUv.y - 0.42) / 0.66);
+            c.a = 1.0 - smoothstep(0.62, 1.0, length(q));
+            c.a *= smoothstep(0.0, 0.03, vUv.y);
             // light mode: very soft, wide contact shadow under him so he doesn't float
             vec2 d = vec2((vUv.x - uShadowX) / 0.32, vUv.y / 0.09);
             float sh = uShadow * exp(-dot(d, d));
@@ -108,33 +105,29 @@ export default function VasantPlane({ mobile }: { mobile: boolean }) {
     const u = material.uniforms;
     const useVideo = hero.media === "video" && video;
     u.uMap.value = useVideo ? video : still;
-    u.uPacked.value = useVideo ? 1 : 0;
     const img = (useVideo ? video!.image : still.image) as { videoWidth?: number; width?: number; videoHeight?: number; height?: number } | undefined;
     const mw = img?.videoWidth || img?.width || (mobile ? 1080 : 1920);
-    const mh = (useVideo ? 0.5 : 1) * (img?.videoHeight || img?.height || (mobile ? 1920 : 1080));
+    const mh = img?.videoHeight || img?.height || (mobile ? 1920 : 1080);
     const aspect = mw / mh;
 
-    // cover the viewport at this depth
+    // 86% of the viewport height, standing on the bottom edge (the oval mask fades the sides)
     const d = camera.position.z - Z;
     const visH = 2 * d * Math.tan(THREE.MathUtils.degToRad(FOV / 2));
     const visW = visH * (size.width / size.height);
-    let h = visH;
-    let w = h * aspect;
-    if (w < visW) {
-      w = visW;
-      h = w / aspect;
-    }
+    const h = visH * (mobile ? 0.78 : 0.86);
+    const w = h * aspect;
+    const baseY = -(visH - h) / 2;
 
     // transition: recede (scale 1 → 0.88, down ~8vh, blur, fade) between 20% and 75%
     const r = smooth(0.2, 0.75, hero.scroll);
     const scale = 1 - 0.12 * r;
     // no video available: a gentle drift-in stands in for the walk
     const walkX = useVideo ? 0 : -(1 - hero.walk) * visW * 0.62;
-    mesh.position.set(walkX, -r * visH * 0.08 - (1 - scale) * h * 0.5, Z + 1.8 * hero.scroll);
+    mesh.position.set(walkX, baseY - r * visH * 0.08 - (1 - scale) * h * 0.5, Z + 1.8 * hero.scroll);
     mesh.scale.set(w * scale, h * scale, 1);
     u.uOpacity.value = hero.appear * (1 - r);
     u.uBlur.value = r * 5;
-    u.uShadow.value = 0.08 * (1 - theme.dark);
+    u.uShadow.value = 0; // footage carries its own floor; no contact shadow needed
     u.uShadowX.value = mobile ? 0.5 : 0.55;
     mesh.visible = u.uOpacity.value > 0.003;
   });

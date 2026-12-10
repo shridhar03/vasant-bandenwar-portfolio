@@ -182,3 +182,13 @@ body {
   stroke-linecap: round;
   stroke-linejoin: round;
 }
+
+/* Light mode: the hero headline sits over the dark walk-in footage. Difference blending keeps
+   it dark on the paper and light over the suit, so it reads on both. */
+:root[data-theme="light"] .hero-blend,
+:root[data-theme="light"] .hero-blend * {
+  color: #fff !important;
+}
+:root[data-theme="light"] .hero-blend {
+  mix-blend-mode: difference;
+}
