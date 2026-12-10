@@ -48,7 +48,7 @@ If the video can't be played, the still drifts in from the left instead.
 The toggle (aperture icon) sits next to "Book a shoot". The default follows the system setting; the
 choice is saved in the browser. Colours live as CSS variables at the top of `app/globals.css`.
 
-## Swap in Shridhar's real photos
+## Photos
 
 All images are listed in **`src/lib/photos.ts`**. They are free Unsplash placeholders.
 Put your own files in `public/photos/` (portrait 3:4, WebP, ~720–1024px on the long side)

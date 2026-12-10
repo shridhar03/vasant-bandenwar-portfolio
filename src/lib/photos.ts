@@ -1,21 +1,14 @@
 /**
- * All photographs used on the site live here.
+ * All photographs used on the site live here, in /public/photos (480×640 WebP, 3:4).
  *
- * These are placeholder images from Unsplash (free licence), chosen for a punchy
- * red / deep black / sky blue / cream palette. To use Shridhar C's own work, replace
- * `src` with a path such as "/photos/portrait-01.webp" (put files in /public/photos)
- * and update `alt`. Keep images portrait (3:4) and around 720–1024px on the long side.
+ * To swap a photo, replace its file in /public/photos (or add a new one) and update the
+ * entry below. Keep images portrait (3:4); 720–1024px on the long side looks sharpest.
  *
  * `color` is the dominant colour, shown as a placeholder while the texture streams in.
  */
-export type Category =
-  | "Portraits"
-  | "Weddings"
-  | "Fashion"
-  | "Editorial"
-  | "Street"
-  | "Travel"
-  | "Landscapes";
+import { asset } from "./asset";
+
+export type Category = string;
 
 export interface Photo {
   src: string;
@@ -24,43 +17,42 @@ export interface Photo {
   color: string;
 }
 
-const u = (id: string, w = 720) =>
-  `https://images.unsplash.com/photo-${id}?fm=webp&fit=crop&w=${w}&h=${Math.round((w * 4) / 3)}&q=72`;
+const p = (file: string) => asset(`/photos/${file}`);
 
 export const photos: Photo[] = [
-  { src: u("1612692931984-b982b8fa93f6"), alt: "Man in a black crew-neck shirt against a deep red backdrop", category: "Portraits", color: "#9e1b16" },
-  { src: u("1792964519555-a4bffaebb966"), alt: "Woman in a grey dress and hat on a concrete ledge against a blue sky", category: "Fashion", color: "#5c94cf" },
-  { src: u("1610173827043-9db50e0d8ef9"), alt: "Bride in a red bridal outfit with gold jewellery and henna", category: "Weddings", color: "#8d1d1b" },
-  { src: u("1620122303020-87ec826cf70d"), alt: "Black and white portrait of a woman in a black shirt", category: "Portraits", color: "#2a2a2a" },
-  { src: u("1614598943942-dcf1cba9983f"), alt: "Red and white neon signage glowing at night", category: "Street", color: "#b3201e" },
-  { src: u("1547483238-fab280308b0d"), alt: "Snow-capped mountain range under a clear sky", category: "Landscapes", color: "#6d93bf" },
-  { src: u("1669675430030-911bd4748c25"), alt: "Portrait of a woman with red hair", category: "Portraits", color: "#7a2a1f" },
-  { src: u("1717764463751-e2edadc7bace"), alt: "Woman in a black suit and sunglasses posing", category: "Fashion", color: "#1b1b1b" },
-  { src: u("1630526720753-aa4e71acf67d"), alt: "Couple in traditional Indian wedding attire on a rock by a river", category: "Weddings", color: "#6b6a5c" },
-  { src: u("1498857006179-0ab79e24640b"), alt: "Person holding a black umbrella on a city street", category: "Street", color: "#2b2b2b" },
-  { src: u("1790108924076-7510f00bf65a"), alt: "Woman in a yellow puff-sleeve dress against a bright blue sky", category: "Fashion", color: "#3f86d8" },
-  { src: u("1708010842657-76604986a083"), alt: "Man standing in front of a red wall", category: "Editorial", color: "#a0231d" },
-  { src: u("1562814830-8286a3397045"), alt: "Deep blue ocean seen from above", category: "Travel", color: "#1e5a8c" },
-  { src: u("1757649906448-4af881343319"), alt: "Black and white portrait of a young woman", category: "Portraits", color: "#3a3a3a" },
-  { src: u("1647283314521-f4c4a5cf8c40"), alt: "Woman in a red dress and hat sitting in a field", category: "Fashion", color: "#a33326" },
-  { src: u("1599462616558-2b75fd26a283"), alt: "Groom in a white sherwani kissing his bride in a red and cream lehenga", category: "Weddings", color: "#8a3a33" },
-  { src: u("1591209269667-a7773dfebc44"), alt: "Red and black shadow play on a floor", category: "Street", color: "#9c1d18" },
-  { src: u("1585773622343-e676e2bab1f8"), alt: "Snow-covered mountain under a blue sky", category: "Landscapes", color: "#4f86c2" },
-  { src: u("1717764407368-a81799898155"), alt: "Woman in a black dress posing for an editorial", category: "Editorial", color: "#222222" },
-  { src: u("1622817438747-6489ae2a71fd"), alt: "Woman with her hands on her face, warm studio light", category: "Portraits", color: "#7c3b2c" },
-  { src: u("1600685890506-593fdf55949b"), alt: "Bride in traditional red attire with an ornate veil", category: "Weddings", color: "#952420" },
-  { src: u("1613544177363-eb77bb535e44"), alt: "Black electric wires crossing a blue sky", category: "Travel", color: "#3b7fd0" },
-  { src: u("1495462911434-be47104d70fa"), alt: "Woman in a black hat, high-contrast portrait", category: "Editorial", color: "#262626" },
-  { src: u("1563816950549-61805fb9be7a"), alt: "Red post box on a street corner", category: "Street", color: "#b5241f" },
-  { src: u("1602582332477-2e82e54d6596"), alt: "Woman in a black leather jacket standing on a wooden dock", category: "Fashion", color: "#4c6f8f" },
-  { src: u("1598534305926-f78661fa9258"), alt: "Grey rocky mountain under a blue sky", category: "Landscapes", color: "#6a88a8" },
-  { src: u("1654206399388-3594031f9a07"), alt: "Person reaching up into a beam of red light", category: "Editorial", color: "#7d1410" },
-  { src: u("1654156577076-e0350ba86cc1"), alt: "Close-up of a couple holding hands at their wedding", category: "Weddings", color: "#a8765b" },
-  { src: u("1778405953873-413e3d5d8915"), alt: "Black and white portrait of an older man", category: "Portraits", color: "#3d3d3d" },
-  { src: u("1781963092854-fe48510ca47e"), alt: "Sandy beach and green dunes under a clear blue sky", category: "Travel", color: "#7fa9d4" },
-  { src: u("1554117613-6f51683992d9"), alt: "Woman holding her sunglasses, sitting by a road", category: "Fashion", color: "#9a7f6a" },
+  { src: p("01-pre-wedding.webp"), alt: "Couple embracing on a seaside cliff at sunset", category: "Pre-wedding", color: "#b7a79c" },
+  { src: p("02-wedding.webp"), alt: "Bride and groom celebrating under string lights with guests", category: "Weddings", color: "#706151" },
+  { src: p("03-portrait.webp"), alt: "Portrait of an older man by a window", category: "Portraits", color: "#685448" },
+  { src: p("04-landscape.webp"), alt: "Snow peaks reflected in a still mountain lake", category: "Landscapes", color: "#88939b" },
+  { src: p("05-travel-balloons.webp"), alt: "Traveller watching hot-air balloons over a rocky valley", category: "Travel", color: "#b2a59a" },
+  { src: p("06-street.webp"), alt: "Rainy neon street at night with umbrellas", category: "Street", color: "#625a5b" },
+  { src: p("07-wildlife.webp"), alt: "Lioness and cub in golden grassland", category: "Wildlife", color: "#af8f6b" },
+  { src: p("08-architecture.webp"), alt: "Curving modern building around a courtyard", category: "Architecture", color: "#838f98" },
+  { src: p("09-macro.webp"), alt: "Dragonfly with dewdrops on a green stem", category: "Macro", color: "#617640" },
+  { src: p("10-astro.webp"), alt: "Milky Way over a desert rock arch", category: "Astrophotography", color: "#5a4d51" },
+  { src: p("11-sports.webp"), alt: "Sprinter crossing the finish line in a stadium", category: "Sports", color: "#856a63" },
+  { src: p("12-documentary.webp"), alt: "Villagers gathered in a courtyard", category: "Documentary", color: "#827562" },
+  { src: p("13-fashion.webp"), alt: "Woman in a flowing green dress on desert dunes", category: "Fashion", color: "#969386" },
+  { src: p("14-fine-art.webp"), alt: "Long-exposure pier in a calm grey sea", category: "Fine Art", color: "#c2c5c6" },
+  { src: p("15-food.webp"), alt: "Rustic bread, cheese and figs on a board", category: "Food", color: "#896b50" },
+  { src: p("16-underwater.webp"), alt: "Diver and sea turtle over a coral reef", category: "Underwater", color: "#5a959e" },
+  { src: p("17-drone.webp"), alt: "Aerial view of a winding road along a turquoise coast", category: "Aerial", color: "#6b7458" },
+  { src: p("18-black-white.webp"), alt: "Black and white street musicians", category: "Black & White", color: "#4c4c4b" },
+  { src: p("19-cityscape.webp"), alt: "City skyline and river at dusk", category: "Cityscape", color: "#807679" },
+  { src: p("20-concert.webp"), alt: "Guitarist performing to a cheering crowd", category: "Concert", color: "#6b6673" },
+  { src: p("21-conceptual.webp"), alt: "Hands holding an open book of stars", category: "Conceptual", color: "#4a5054" },
+  { src: p("22-interior.webp"), alt: "Bright living room with plants", category: "Interior", color: "#c0b7a8" },
+  { src: p("23-automotive.webp"), alt: "Red classic sports car on a mountain road", category: "Automotive", color: "#857569" },
+  { src: p("24-pet.webp"), alt: "Golden retriever catching a frisbee", category: "Pets", color: "#a18e5b" },
+  { src: p("25-festival.webp"), alt: "Dancers covered in colour at a festival", category: "Cultural", color: "#aa725b" },
+  { src: p("26-adventure.webp"), alt: "Climber on a cliff face above a valley", category: "Adventure", color: "#879198" },
+  { src: p("27-abstract.webp"), alt: "Wind-shaped sand dunes", category: "Abstract", color: "#ba9578" },
+  { src: p("28-family.webp"), alt: "Parents holding their newborn", category: "Family", color: "#a07a67" },
+  { src: p("29-expedition.webp"), alt: "Wooden boat sailing through a fjord", category: "Travel", color: "#879194" },
+  { src: p("30-product.webp"), alt: "Perfume bottle on a stone with leaves", category: "Product", color: "#b3a38e" },
+  { src: p("31-industrial.webp"), alt: "Robotic arms welding in a factory", category: "Industrial", color: "#685849" },
+  { src: p("32-night.webp"), alt: "Lantern-lit night market", category: "Night", color: "#695345" },
 ];
 
-/** Small version of a photo URL for thumbnails in the HTML layer. */
-export const thumb = (src: string, w = 240) =>
-  src.replace(/w=\d+&h=\d+/, `w=${w}&h=${Math.round((w * 4) / 3)}`);
+/** Thumbnail URL for the HTML layer (local files are already small). */
+export const thumb = (src: string, _w = 240) => src;
