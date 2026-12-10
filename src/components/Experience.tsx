@@ -95,13 +95,13 @@ export default function Experience() {
       const startedScrolled = window.scrollY > 10;
 
       // media: walk-in video (H.264, plays everywhere) + a still of its final frame
-      const cutoutOk = loadImage(asset(mode.mobile ? "/media/vasant-cutout-mobile.png" : "/media/vasant-cutout.png"));
+      const cutoutOk = loadImage(asset("/media/shridhar-still.png"));
       const videoOk = new Promise<boolean>((res) => {
         if (!video || seen || startedScrolled) return res(false);
         const done = (ok: boolean) => res(ok);
         video.addEventListener("loadeddata", () => done(true), { once: true });
         video.addEventListener("error", () => done(false), { once: true });
-        video.src = asset("/media/vasant-walk.mp4");
+        video.src = asset("/media/shridhar-walk.mp4");
         video.load();
         window.setTimeout(() => done(false), 2500);
       });

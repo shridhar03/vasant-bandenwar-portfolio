@@ -35,7 +35,7 @@ export default function ReducedGallery() {
             ))}
           </div>
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={asset("/media/vasant-cutout.png")} alt="Shridhar Chavan, photographer" className="relative w-full" />
+          <img src={asset("/media/shridhar-still.png")} alt="Shridhar Chavan, photographer" className="relative w-full" />
         </div>
       </section>
       <h2 className="display fade-in mt-24 text-[clamp(44px,7.6vw,132px)]">

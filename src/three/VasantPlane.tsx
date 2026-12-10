@@ -69,7 +69,7 @@ export default function VasantPlane({ mobile }: { mobile: boolean }) {
 
   // still cutout texture (also the fallback when alpha video is not available)
   const still = useMemo(() => {
-    const t = new THREE.TextureLoader().load(asset(mobile ? "/media/vasant-cutout-mobile.png" : "/media/vasant-cutout.png"));
+    const t = new THREE.TextureLoader().load(asset("/media/shridhar-still.png"));
     t.colorSpace = THREE.SRGBColorSpace;
     t.minFilter = THREE.LinearMipmapLinearFilter;
     return t;

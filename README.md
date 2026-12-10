@@ -38,14 +38,10 @@ Put these files in **`public/media/`** (same names):
 
 | File | What |
 | --- | --- |
-| `vasant-walk.webm` | 4–5s walk-in, VP9 **with alpha** (Chrome, Firefox, Edge) |
-| `vasant-walk.mov` | same clip, HEVC **with alpha** (Safari) |
-| `vasant-walk-mobile.webm` / `.mov` | vertical 9:16 versions |
-| `vasant-cutout.png` | last frame as a transparent PNG (same framing as the video). **Replace the grey placeholder.** |
-| `vasant-cutout-mobile.png` | last frame of the mobile video. **Replace the grey placeholder.** |
-| `signature.svg` | signature as SVG paths; it is drawn as a stroke (fill is ignored) |
+| `shridhar-walk.mp4` | walk-in clip (H.264, no audio, plays in every browser). Shown with a soft oval mask over the dark backdrop. |
+| `shridhar-still.png` | the clip's final frame, used for repeat visits and after the intro. |
 
-Until the videos exist, the cutout drifts in from the left instead. If a video can't be played, the site falls back to the cutout automatically.
+If the video can't be played, the still drifts in from the left instead.
 
 ## Light / Dark mode
 
